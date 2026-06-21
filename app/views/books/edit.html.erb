@@ -1,0 +1,37 @@
+<h1>Editing Book</h1>
+
+
+<% if @book.errors.any? %>
+  <div class="error-container">
+    <div class="error-header">
+      <%= @book.errors.count %> errors prohibited this book from being saved:
+    </div>
+    <ul class="error-messages">
+      <% @book.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+
+<!-- form_with部分 -->
+<%= form_with model: @book, url: book_path(@book), method: :patch do |f| %>  
+  <div class="field">
+    <label for="book_title">Title</label><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="field">
+    <label for="book_body">Body</label><br>
+    <%= f.text_area :body %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit 'Update Book' %>
+  </div>
+
+<% end %>
+
+  <%= link_to 'Show', book_path(@book) %> |
+  <%= link_to 'Back', books_path %><br>
